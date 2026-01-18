@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natasha Gilani | #31DaysOfVibeCoding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #09090b;
+            color: #e5e5e5;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 60px;
+            max-width: 700px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .bio {
+            font-size: 1.15rem;
+            color: #71717a;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .header .links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header .links a {
+            color: #52525b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header .links a:hover {
+            color: #fff;
+        }
+
+        /* Section titles */
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #52525b;
+            margin-bottom: 32px;
+            margin-top: 80px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #27272a;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 1000px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: #18181b;
+            border: 1px solid #27272a;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            border-color: #3f3f46;
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .card.featured {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 640px) {
+            .card.featured {
+                grid-column: span 1;
+            }
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #27272a;
+        }
+
+        .card.featured .card-image {
+            height: 260px;
+        }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            gap: 12px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fafafa;
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .card-tag.live {
+            background: #052e16;
+            color: #4ade80;
+        }
+
+        .card-tag.coming {
+            background: #422006;
+            color: #fb923c;
+        }
+
+        .card-tag.private {
+            background: #1e1b4b;
+            color: #a78bfa;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            color: #71717a;
+            margin-bottom: 16px;
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+
+        .card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .meta-tag {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            background: #27272a;
+            color: #a1a1aa;
+            border-radius: 20px;
+        }
+
+        .meta-tag.audience {
+            background: #1c1917;
+            color: #a8a29e;
+        }
+
+        .meta-tag.theme {
+            background: #172554;
+            color: #93c5fd;
+        }
+
+        /* Category colors */
+        .card.research {
+            border-color: #166534;
+        }
+        .card.research:hover {
+            border-color: #22c55e;
+            box-shadow: 0 25px 50px rgba(34, 197, 94, 0.1);
+        }
+
+        .card.heritage {
+            border-color: #854d0e;
+        }
+        .card.heritage:hover {
+            border-color: #eab308;
+            box-shadow: 0 25px 50px rgba(234, 179, 8, 0.1);
+        }
+
+        .card.creative {
+            border-color: #581c87;
+        }
+        .card.creative:hover {
+            border-color: #a855f7;
+            box-shadow: 0 25px 50px rgba(168, 85, 247, 0.1);
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin: 40px 0;
+            padding: 30px;
+            background: #18181b;
+            border-radius: 16px;
+            border: 1px solid #27272a;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fafafa;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #71717a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 640px) {
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 100px;
+            padding-top: 40px;
+            border-top: 1px solid #27272a;
+            text-align: center;
+            color: #52525b;
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: #71717a;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #fff;
+        }
+
+        /* Tagline */
+        .tagline {
+            text-align: center;
+            margin: 80px 0;
+            padding: 50px;
+            background: linear-gradient(135deg, #18181b 0%, #1f1f23 100%);
+            border-radius: 20px;
+            border: 1px solid #27272a;
+        }
+
+        .tagline p {
+            font-size: 1.2rem;
+            color: #71717a;
+        }
+
+        .tagline .hashtag {
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        /* No image placeholder */
+        .card-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1f1f23 0%, #27272a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border-bottom: 1px solid #27272a;
+        }
+
+        .card.featured .card-image-placeholder {
+            height: 260px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Natasha Gilani</h1>
+            <p class="bio">Researcher & builder. Head of AI at Hilti. Doctoral candidate at University of Toronto. Building tools for academics and exploring Pakistani cultural heritage through code.</p>
+            <div class="links">
+                <a href="https://github.com/natashagils" target="_blank">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/natashagilani/" target="_blank">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    LinkedIn
+                </a>
+                <a href="https://themescope.io" target="_blank">ThemeScope</a>
+                <a href="https://litmap.io" target="_blank">LitMap</a>
+            </div>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">14</div>
+                <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">31</div>
+                <div class="stat-label">Days</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Languages</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Products</div>
+            </div>
+        </div>
+
+        <!-- Research Tools -->
+        <h2 class="section-title">Research Tools</h2>
+        <div class="bento-grid">
+            <!-- ThemeScope -->
+            <a href="https://themescope.io" target="_blank" class="card research featured">
+                <img src="images/Themescope1.jpeg" alt="ThemeScope" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">ThemeScope</h3>
+                        <span class="card-tag live">Live</span>
+                    </div>
+                    <p class="card-description">AI-powered thematic analysis following Braun & Clarke's methodology. Upload transcripts, get structured themes with traceable quotes in minutes. Built by a researcher who spent 40+ hours manually coding interviews.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">Qualitative researchers</span>
+                        <span class="meta-tag audience">PhD students</span>
+                        <span class="meta-tag theme">Research</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- LitMap -->
+            <a href="https://litmap.io" target="_blank" class="card research">
+                <img src="images/litmap.png" alt="LitMap" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">LitMap</h3>
+                        <span class="card-tag live">Live</span>
+                    </div>
+                    <p class="card-description">See the shape of your literature. Visualize connections and gaps across your research papers. Turn your reading list into a navigable map.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">Academics</span>
+                        <span class="meta-tag audience">Graduate students</span>
+                        <span class="meta-tag theme">Research</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Kare -->
+            <a href="https://lnkd.in/eR6gBUub" target="_blank" class="card research">
+                <img src="images/Kare2.jpeg" alt="Kare" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Kare</h3>
+                        <span class="card-tag live">Live</span>
+                    </div>
+                    <p class="card-description">Calendar full, energy gone, no idea where the time went? Paste your calendar export, get an honest audit of your actual work hours. Flags burnout before you feel it. کار means "work" in Pashto.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">Knowledge workers</span>
+                        <span class="meta-tag audience">Managers</span>
+                        <span class="meta-tag theme">Productivity</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Cultural Bridge -->
+            <a href="https://lnkd.in/e4_pcz4p" target="_blank" class="card research">
+                <img src="images/CulturalBridge1.jpeg" alt="Cultural Bridge" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Cultural Bridge</h3>
+                        <span class="card-tag live">Live</span>
+                    </div>
+                    <p class="card-description">Communication is culture-coded. Compare cultural profiles using Hofstede's dimensions, Big Five personality, and communication styles. Research-backed advice for working across cultures. No AI hallucinations—just peer-reviewed frameworks.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">HR teams</span>
+                        <span class="meta-tag audience">Global teams</span>
+                        <span class="meta-tag theme">Workplace</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Cultural Heritage -->
+        <h2 class="section-title">Cultural Heritage</h2>
+        <div class="bento-grid">
+            <!-- Takht-i-Bahi Reimagined -->
+            <a href="https://lnkd.in/e25Z8rSZ" target="_blank" class="card heritage featured">
+                <img src="images/Reimagined2.jpeg" alt="Takht-i-Bahi Reimagined" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Takht-i-Bahi Reimagined</h3>
+                        <span class="card-tag live">Live</span>
+                    </div>
+                    <p class="card-description">AI reconstructs the ancient Buddhist monastery of Mardan, Pakistan as it stood 2,000 years ago. Explore different sectors, see photorealistic renders of monks in Hellenistic robes, golden stupas catching the sun. Cultural preservation through technology.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">History enthusiasts</span>
+                        <span class="meta-tag audience">Pakistanis</span>
+                        <span class="meta-tag theme">Heritage</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Strategic Invisibility Mixtape -->
+            <a href="https://lnkd.in/eSvasfUW" target="_blank" class="card heritage">
+                <img src="images/StrategicInvisibility_mixtape.jpeg" alt="Strategic Invisibility Mixtape" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Strategic Invisibility Mixtape</h3>
+                        <span class="card-tag live">Live</span>
+                    </div>
+                    <p class="card-description">Three AI-generated tracks in Pashto, Urdu, and English exploring identity and what South Asian women conceal to survive. Music from doctoral research on navigating visibility in Pakistan.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">South Asian diaspora</span>
+                        <span class="meta-tag theme">Identity</span>
+                        <span class="meta-tag theme">Music</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Unseen (Purdah) -->
+            <a href="https://purdah.netlify.app/login.html" target="_blank" class="card heritage">
+                <img src="images/Unseen.png" alt="Unseen" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Unseen (Purdah)</h3>
+                        <span class="card-tag private">Protected</span>
+                    </div>
+                    <p class="card-description">پردے کے پیچھے — Voices of women in Pakistan. An interactive experience on strategic invisibility, the ways women navigate visibility and concealment. Password protected for participant privacy.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">Researchers</span>
+                        <span class="meta-tag audience">Invited participants</span>
+                        <span class="meta-tag theme">Identity</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Almost Was -->
+            <a href="https://lnkd.in/eisffCkV" target="_blank" class="card heritage">
+                <img src="images/Almost2.jpeg" alt="Almost Was" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Almost Was</h3>
+                        <span class="card-tag live">Live</span>
+                    </div>
+                    <p class="card-description">What if Pakistan's history had gone differently? An alternate history visual essay. Lahore as "The Art City That Never Closed." Speculative fiction meets AI-generated imagery.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">History lovers</span>
+                        <span class="meta-tag audience">Pakistanis</span>
+                        <span class="meta-tag theme">Speculative</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Desi Ludo -->
+            <div class="card heritage">
+                <div class="card-image-placeholder">🎲</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Desi Ludo</h3>
+                        <span class="card-tag coming">Coming Soon</span>
+                    </div>
+                    <p class="card-description">South Asian themed Ludo with cultural storytelling woven into gameplay. Traditional board game mechanics meet heritage preservation.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">Families</span>
+                        <span class="meta-tag audience">Kids</span>
+                        <span class="meta-tag theme">Games</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Creative Experiments -->
+        <h2 class="section-title">Creative Experiments</h2>
+        <div class="bento-grid">
+            <!-- The Great Oracle -->
+            <div class="card creative featured">
+                <img src="images/GreatOracle1.jpeg" alt="The Great Oracle" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">The Great Oracle</h3>
+                        <span class="card-tag coming">Coming Soon</span>
+                    </div>
+                    <p class="card-description">What if you could put Socrates, Marie Curie, Virginia Woolf, and Carl Sagan in a room and make them argue? A synthetic panel of historical geniuses debates any idea you throw at it. Shakespeare called office work "the slow strangulation of the Muse." Sagan countered that the mundane clock "coordinates the collective labor necessary to launch Voyagers."</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">Curious minds</span>
+                        <span class="meta-tag audience">Philosophy lovers</span>
+                        <span class="meta-tag theme">AI Art</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Still Here -->
+            <a href="https://lnkd.in/eC2hCXU2" target="_blank" class="card creative">
+                <img src="images/Stillhere1.jpeg" alt="Still Here" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Still Here</h3>
+                        <span class="card-tag live">Live</span>
+                    </div>
+                    <p class="card-description">The carbon in your body was once inside a dinosaur. The iron in your blood was forged in a dying star. A meditation on how matter cycles through all living things. Touch a landscape, discover who lived within it.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">Everyone</span>
+                        <span class="meta-tag theme">Science</span>
+                        <span class="meta-tag theme">Meditation</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Rude or Nice -->
+            <a href="https://lnkd.in/eqatGKNw" target="_blank" class="card creative">
+                <img src="images/RudeorNice1.jpeg" alt="Rude or Nice" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Rude or Nice?</h3>
+                        <span class="card-tag live">Live</span>
+                    </div>
+                    <p class="card-description">Ever received "As per my last message" and felt the temperature drop? AI-powered subtext decoder that translates corporate-speak into blunt honesty. Categorizes senders as Marvel Heroes or Villains. Stop guessing—start decoding.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">Office workers</span>
+                        <span class="meta-tag theme">Fun</span>
+                        <span class="meta-tag theme">Communication</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Awra -->
+            <a href="https://lnkd.in/ensNktFv" target="_blank" class="card creative">
+                <img src="images/Awra.jpeg" alt="Awra" class="card-image">
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">Awra</h3>
+                        <span class="card-tag live">Live</span>
+                    </div>
+                    <p class="card-description">Text-to-sound Chladni pattern visualizer. Type a number, hear it as Hz. Type a name, watch sand particles settle into unique geometric patterns. Speak into the mic, see your voice become sacred geometry. اوره means "listen" in Pashto.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag audience">Artists</span>
+                        <span class="meta-tag audience">Musicians</span>
+                        <span class="meta-tag theme">Sound</span>
+                        <span class="meta-tag theme">Visualization</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Secret Project -->
+            <div class="card creative">
+                <div class="card-image-placeholder">🔒</div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 class="card-title">???</h3>
+                        <span class="card-tag private">Under Wraps</span>
+                    </div>
+                    <p class="card-description">Something new is brewing. Strategic invisibility continues. Some things are meant to stay hidden—until they're ready.</p>
+                    <div class="card-meta">
+                        <span class="meta-tag theme">Mystery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tagline -->
+        <div class="tagline">
+            <p><span class="hashtag">#31DaysOfVibeCoding</span> — Building tools that blend research, culture, and play.</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with curiosity & Claude · <a href="https://github.com/natashagils" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/natashagilani/" target="_blank">LinkedIn</a></p>
+        </footer>
+    </div>
+</body>
+</html>
