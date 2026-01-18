@@ -1,6 +1,6 @@
 # Natasha Gilani — #31DaysOfVibeCoding Portfolio
 
-A bento-grid portfolio showcasing 14 projects built in 31 days.
+A bento-grid portfolio showcasing projects built in 31 days.
 
 ## Live Site
 
@@ -59,10 +59,7 @@ vibecoding/
     └── Awra.jpeg
 ```
 
-## Tech
-
-Pure HTML + CSS. No build step. No dependencies.
 
 ---
 
-Built with curiosity & Claude.
+Built with curiosity & an agentic workforce.
